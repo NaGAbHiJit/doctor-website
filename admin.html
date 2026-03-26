@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Appointments</h2>
+<ul id="list"></ul>
+
+<script>
+async function load(){
+const res = await fetch("/appointments");
+const data = await res.json();
+
+data.forEach(a=>{
+let li = document.createElement("li");
+li.innerText = `${a.name} - ${a.date} - ${a.problem}`;
+list.appendChild(li);
+});
+}
+load();
+</script>
+
+</body>
+</html>

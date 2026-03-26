@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dr. Partha Pratim Ghosh</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:#f4f8fb;
+}
+
+/* Header */
+header{
+background:#0d6efd;
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h2{
+margin:0;
+}
+
+nav a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* Hero */
+.hero{
+background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("https://images.unsplash.com/photo-1584515933487-779824d29309") center/cover;
+color:white;
+text-align:center;
+padding:100px 20px;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+/* Sections */
+.container{
+padding:50px 10%;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+/* Form */
+form{
+display:flex;
+flex-direction:column;
+max-width:400px;
+}
+
+input, textarea{
+margin:10px 0;
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#0d6efd;
+color:white;
+border:none;
+padding:12px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#084298;
+}
+
+/* Services */
+.services{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.service{
+flex:1;
+min-width:200px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Chatbot */
+#chatbox{
+position:fixed;
+bottom:20px;
+right:20px;
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+width:250px;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2>Dr. Partha Pratim Ghosh</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#appointment">Appointment</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Your Health, Our Priority</h1>
+<p>Trusted Medical Care</p>
+</section>
+
+<div class="container">
+
+<div class="card" id="about">
+<h2>About Doctor</h2>
+<p>Experienced and dedicated doctor providing quality healthcare services with compassion and expertise.</p>
+</div>
+
+<div class="card" id="services">
+<h2>Services</h2>
+
+<div class="services">
+<div class="service">
+<h3>General Checkup</h3>
+<p>Complete health evaluation</p>
+</div>
+
+<div class="service">
+<h3>Diagnosis</h3>
+<p>Accurate and reliable testing</p>
+</div>
+
+<div class="service">
+<h3>Emergency Care</h3>
+<p>Quick and immediate support</p>
+</div>
+</div>
+
+</div>
+
+<div class="card" id="appointment">
+<h2>Book Appointment</h2>
+
+<form id="form">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="date" id="date" required>
+<textarea id="problem" placeholder="Describe your problem"></textarea>
+<button type="submit">Book Appointment</button>
+</form>
+
+<p id="msg"></p>
+
+</div>
+
+<div class="card">
+<h2>Location</h2>
+<iframe 
+src="https://www.google.com/maps?q=Excel+Care+Hospital+Rd,+Tetelia,+Guwahati,+Assam&output=embed"
+width="100%" 
+height="250" 
+style="border:0;">
+</iframe>
+</div>
+
+<div class="card">
+<h2>Contact</h2>
+<p><b>📍 Address:</b> Excell Care Hospital Rd, Tetelia, Guwahati, Assam</p>
+<p><b>📞 Phone:</b> +91 9435017317</p>
+<p><b>✉ Email:</b> doctor@email.com</p>
+
+<a href="https://wa.me/919999999999">💬 Chat on WhatsApp</a>
+</div>
+
+</div>
+
+<!-- Chatbot -->
+<div id="chatbox">
+<input id="chatInput" placeholder="Ask something..." style="width:100%">
+<button onclick="chat()">Send</button>
+<p id="chatOutput"></p>
+</div>
+
+<footer>
+<p>© 2026 Dr. Partha Pratim Ghosh</p>
+</footer>
+
+<script>
+document.getElementById("form").addEventListener("submit", async(e)=>{
+e.preventDefault();
+
+const data = {
+name: name.value,
+email: email.value,
+date: date.value,
+problem: problem.value
+};
+
+const res = await fetch("/book",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+
+const result = await res.json();
+msg.innerText = result.message;
+});
+
+// chatbot
+function chat(){
+let input = document.getElementById("chatInput").value.toLowerCase();
+let reply = "Please consult the doctor.";
+
+if(input.includes("fever")) reply = "Stay hydrated and book appointment.";
+if(input.includes("cold")) reply = "Take rest and warm fluids.";
+
+document.getElementById("chatOutput").innerText = reply;
+}
+</script>
+
+</body>
+</html>
