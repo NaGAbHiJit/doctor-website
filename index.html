@@ -3,87 +3,109 @@
 <head>
 <title>Dr. Partha Pratim Ghosh</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <style>
 body{
 margin:0;
-font-family: 'Segoe UI', sans-serif;
+font-family:'Poppins', sans-serif;
 background:#f4f8fb;
+scroll-behavior:smooth;
 }
 
 /* Header */
 header{
 background:#0d6efd;
 color:white;
-padding:15px 30px;
+padding:15px 40px;
 display:flex;
 justify-content:space-between;
 align-items:center;
-}
-
-header h2{
-margin:0;
+position:sticky;
+top:0;
+z-index:1000;
 }
 
 nav a{
 color:white;
-margin:0 10px;
+margin:0 15px;
 text-decoration:none;
-font-weight:bold;
+font-weight:500;
 }
 
 /* Hero */
 .hero{
-background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
-url("https://images.unsplash.com/photo-1584515933487-779824d29309") center/cover;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1582750433449-648ed127bb54") center/cover;
 color:white;
 text-align:center;
-padding:100px 20px;
+padding:120px 20px;
 }
 
 .hero h1{
-font-size:40px;
+font-size:45px;
 margin-bottom:10px;
 }
 
-/* Sections */
-.container{
-padding:50px 10%;
-}
-
-.card{
-background:white;
-padding:20px;
-border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,0.1);
-margin-bottom:20px;
-}
-
-/* Form */
-form{
-display:flex;
-flex-direction:column;
-max-width:400px;
-}
-
-input, textarea{
-margin:10px 0;
-padding:10px;
-border-radius:5px;
-border:1px solid #ccc;
-}
-
-button{
+.hero button{
 background:#0d6efd;
 color:white;
 border:none;
-padding:12px;
-cursor:pointer;
+padding:12px 25px;
+font-size:16px;
 border-radius:5px;
+cursor:pointer;
 }
 
-button:hover{
-background:#084298;
+/* Cards */
+.container{
+padding:60px 10%;
+}
+
+.card{
+background: white;
+padding: 25px;
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+margin-bottom: 25px;
+transition: all 0.4s ease;
+position: relative;
+overflow: hidden;
+}
+
+/* Hover effect */
+.card:hover{
+transform: translateY(-10px) scale(1.02);
+box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* Glow border animation */
+.card::before{
+content: "";
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: linear-gradient(120deg, transparent, rgba(13,110,253,0.3), transparent);
+transform: rotate(25deg);
+transition: 0.5s;
+opacity: 0;
+}
+
+.card:hover::before{
+opacity: 1;
+}
+
+/* About Image */
+#about img{
+display:block;
+margin:auto;
+transition:0.4s;
+}
+
+#about img:hover{
+transform:scale(1.1) rotate(2deg);
 }
 
 /* Services */
@@ -95,31 +117,151 @@ flex-wrap:wrap;
 
 .service{
 flex:1;
-min-width:200px;
-background:white;
+min-width:220px;
+text-align:center;
 padding:20px;
 border-radius:10px;
+background:#ffffff;
 box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
 
-/* Chatbot */
-#chatbox{
-position:fixed;
-bottom:20px;
-right:20px;
-background:white;
-padding:15px;
-border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,0.2);
-width:250px;
+/* Appointment */
+#appointment input,
+#appointment textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
 }
 
+button{
+background:#0d6efd;
+color:white;
+border:none;
+padding:12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#084298;
+}
+
+/* Footer */
 footer{
-background:#222;
+background:#111;
 color:white;
 text-align:center;
-padding:15px;
+padding:20px;
 }
+
+/* Fade-in animation */
+.card{
+opacity:0;
+transform:translateY(40px);
+animation:fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+#availability table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+#availability th, #availability td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+#availability th{
+background:#0d6efd;
+color:white;
+}
+
+#availability tr:nth-child(even){
+background:#f2f2f2;
+}
+
+#appointment{
+font-family: 'Montserrat', sans-serif;
+}
+
+#appointment h2{
+font-weight: 600;
+letter-spacing: 1px;
+}
+
+#appointment input,
+#appointment textarea,
+#appointment button{
+font-family: 'Poppins', sans-serif;;
+}
+
+.form-group{
+position:relative;
+margin:20px 0;
+}
+
+.form-group input,
+.form-group textarea{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:5px;
+outline:none;
+font-size:14px;
+background:none;
+}
+
+.form-group label{
+position:absolute;
+top:50%;
+left:12px;
+transform:translateY(-50%);
+background:white;
+padding:0 5px;
+color:#777;
+font-size:14px;
+transition:0.3s;
+pointer-events:none;
+}
+
+/* Floating effect */
+.form-group input:focus + label,
+.form-group input:valid + label,
+.form-group textarea:focus + label,
+.form-group textarea:valid + label{
+top:-8px;
+font-size:12px;
+color:#0d6efd;
+}
+
+/* Floating effect */
+.form-group input:focus + label,
+.form-group input:valid + label,
+.form-group textarea:focus + label,
+.form-group textarea:valid + label{
+top:-8px;
+font-size:12px;
+color:#0d6efd;
+}
+
+/* ✅ BONUS (add here) */
+.form-group input:focus,
+.form-group textarea:focus{
+border-color:#0d6efd;
+box-shadow:0 0 5px rgba(13,110,253,0.3);
+}
+
+</style>
 </style>
 
 </head>
@@ -127,7 +269,7 @@ padding:15px;
 <body>
 
 <header>
-<h2>Dr. Partha Pratim Ghosh</h2>
+<h2>Dr. Partha Pratim Ghosh </h2>
 <nav>
 <a href="#home">Home</a>
 <a href="#about">About</a>
@@ -144,8 +286,24 @@ padding:15px;
 <div class="container">
 
 <div class="card" id="about">
-<h2>About Doctor</h2>
-<p>Experienced and dedicated doctor providing quality healthcare services with compassion and expertise.</p>
+<h2>About Dr. Partha Pratim Ghosh</h2>
+
+<p>
+Dr. Partha Pratim Ghosh <b>"Redg No.-9822(AMC)"</b> is a highly dedicated and experienced medical professional committed to provide quality healthcare services. With years of clinical experience, he specializes in accurate diagnosis, patient-centered treatment, and compassionate care.
+</p>
+
+<p>
+He believes in building strong doctor-patient relationships and ensuring every patient receives personalized attention and the best possible treatment.
+</p>
+
+<ul>
+<li>✔ M.D (Master of Medicine)</li>
+<li>✔ Senior Consultant Internist</li>
+<li>✔ Patient-Centered Approach</li>
+<li>✔ Advanced diagnostic skills</li>
+<li>✔ Trusted by hundreds of patients</li>
+</ul>
+
 </div>
 
 <div class="card" id="services">
@@ -170,16 +328,53 @@ padding:15px;
 
 </div>
 
+<div class="card" id="availability">
+
+<h2> Doctor Availability</h2>
+
+<table>
+<tr>
+<th>Day</th>
+<th>Time</th>
+</tr>
+
+<tr>
+<td>Monday - Friday</td>
+<td>10:00 AM – 6:00 PM</td>
+</tr>
+
+<tr>
+<td>Saturday</td>
+<td>10:00 AM – 2:00 PM</td>
+</tr>
+
+<tr>
+<td>Sunday</td>
+<td>Closed</td>
+</tr>
+
+</table>
+
+</div>
 <div class="card" id="appointment">
 <h2>Book Appointment</h2>
 
-<form id="form">
-<input type="text" id="name" placeholder="Your Name" required>
-<input type="email" id="email" placeholder="Email" required>
-<input type="date" id="date" required>
-<textarea id="problem" placeholder="Describe your problem"></textarea>
-<button type="submit">Book Appointment</button>
-</form>
+<div class="form-group">
+<input type="text" id="name" required>
+<label>Name</label>
+</div>
+
+<div class="form-group">
+<input type="email" id="email" required>
+<label>Email</label>
+</div>
+
+<div class="form-group">
+<textarea id="message" required></textarea>
+<label>Message</label>
+</div>
+
+<button>Book Appointment</button>
 
 <p id="msg"></p>
 
@@ -250,5 +445,6 @@ document.getElementById("chatOutput").innerText = reply;
 }
 </script>
 
+</div>
 </body>
 </html>
